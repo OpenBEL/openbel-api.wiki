@@ -24,16 +24,25 @@ Here is the template for the `evidence_store` configuration:
 # Storage of evidence through the Mongo database.
 evidence_store:
   mongo:
+
+    # The MongoDB host to connect to. For example if MongoDB's net.bindIp
+    # setting is configured as 127.0.0.1 we should be able to connect using
+    # localhost.
     host:                     'localhost'
+
+    # The default MongoDB port. Configured under MongoDB's net.port setting.
     port:                     27017
-    database:                 'openbel'
+
+    # The name of your database. We think "openbel-evidence" should be fine,
+    # but it's up to you.
+    database:                 'openbel-evidence'
 
     # MongoDB authentication and role assignment. These settings are necessary
     # if you would like to have a MongoDB user authenticated and authorized to
     # use the configure database.
 
     #First, you will need to create a MongoDB user with a "readWrite" role to
-    #the "database" set above.
+    #the "database" value set above.
     #username:                'openbel-user'
 
     #Second, you will need to set a password for the MongoDB user set above.
@@ -47,6 +56,8 @@ evidence_store:
     # Optional; defaults to the "database" set above.
     #authentication_database: 'openbel'
 ```
+
+The required configuration is `host`, `port`, and `database`. The `host` and `port` should re
 
 You will need to configure enable authentication for MongoDB. See [Enable Client Access Control][Enable Client Access Control].
 
