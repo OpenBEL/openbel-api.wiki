@@ -149,8 +149,8 @@ evidence_store:
     port:                     27017
     database:                 'openbel-evidence'
 
-    username:                'openbel-user'
-    password:                'my_voice_is_my_password_please_verify_me'
+    username:                 'openbel-user'
+    password:                 'my_voice_is_my_password_please_verify_me'
 ```
 
 **Tip**
