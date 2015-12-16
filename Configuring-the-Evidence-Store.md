@@ -124,7 +124,7 @@ connecting to: test
 bye
 ```
 
-Success. Great job!
+Success. Great job! :clap:
 
 [Vocabulary ⇨ Evidence]:       https://github.com/OpenBEL/openbel-api/wiki/Vocabulary#evidence
 [Vocabulary ⇨ Evidence Store]: https://github.com/OpenBEL/openbel-api/wiki/Vocabulary#evidence-store
