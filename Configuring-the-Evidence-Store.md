@@ -59,7 +59,7 @@ evidence_store:
 
 The required settings in `evidence_store` are `host`, `port`, and `database`.
 
-#### Enabling authentication and user role
+#### Adding the openbel-user
 
 Firstly, authentication will need to be enabled on MongoDB. See [Enable Client Access Control][Enable Client Access Control].
 
