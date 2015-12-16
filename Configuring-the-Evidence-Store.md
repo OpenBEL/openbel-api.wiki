@@ -16,10 +16,120 @@ Please follow the detailed [Install MongoDB][Install MongoDB] guide for your sys
 
 ### Configure MongoDB
 
-MongoDB is configured within the [OpenBEL API Config][OpenBEL API Config]
+MongoDB is configured within the [OpenBEL API Config][OpenBEL API Config].
+
+Here is the template for the `evidence_store` configuration:
+
+```yaml
+# Storage of evidence through the Mongo database.
+evidence_store:
+  mongo:
+    host:                     'localhost'
+    port:                     27017
+    database:                 'openbel'
+
+    # MongoDB authentication and role assignment. These settings are necessary
+    # if you would like to have a MongoDB user authenticated and authorized to
+    # use the configure database.
+
+    #First, you will need to create a MongoDB user with a "readWrite" role to
+    #the "database" set above.
+    #username:                'openbel-user'
+
+    #Second, you will need to set a password for the MongoDB user set above.
+    #MongoDB passwords are hashed using SCRAM-SHA-1 on the client and server.
+    #This is the default hashing strategy on MongoDB 3.0 and after.
+    #See https://docs.mongodb.org/v3.0/core/security-scram-sha-1/
+    #password:                'changeme'
+
+    # If your MongoDB users are managed in a separate Mongo database then you
+    # will need to set it here.
+    # Optional; defaults to the "database" set above.
+    #authentication_database: 'openbel'
+```
+
+You will need to configure enable authentication for MongoDB. See [Enable Client Access Control][Enable Client Access Control].
+
+Next you should add a user with a "readWrite" role to the configured "database" set above. See [Manager User and Roles][Manage User and Roles]. For example to add the `openbel-user` you would use the `mongo` command like so:
+
+```bash
+$ mongo openbel
+MongoDB shell version: 3.0.7
+connecting to: openbel
+> db.createUser(
+  {
+    user: "openbel-user",
+    pwd: "my_voice_is_my_password_please_verify_me",
+    roles: [
+      {
+        role: "readWrite",
+        db: "openbel"
+      }
+    ]
+  }
+)
+>
+bye
+```
+
+Now to test that that our authentication and authorization to the `openbel` database was successful we try connecting and interacting with it:
+
+```bash
+$ mongo -u openbel-user -p openbel
+MongoDB shell version: 3.0.7
+Enter password: (enters password discreetly whilst looking over the shoulder)
+connecting to: openbel
+> db.stats()
+{
+	"db" : "openbel",
+	"collections" : 3,
+	"objects" : 33,
+	"avgObjSize" : 2871.757575757576,
+	"dataSize" : 94768,
+	"storageSize" : 348160,
+	"numExtents" : 5,
+	"indexes" : 4,
+	"indexSize" : 130816,
+	"fileSize" : 67108864,
+	"nsSizeMB" : 16,
+	"extentFreeList" : {
+		"num" : 0,
+		"totalSize" : 0
+	},
+	"dataFileVersion" : {
+		"major" : 4,
+		"minor" : 22
+	},
+	"ok" : 1
+}
+> # Command was successful we are authorized with the openbel database.
+>
+bye
+```
+
+Now if we authenticate with the `test` database and attempt to read we should receive a security error.
+
+```bash
+$ mongo -u openbel-user -p test
+MongoDB shell version: 3.0.7
+Enter password: (enters password discreetly whilst looking over the shoulder)
+connecting to: test
+> db.stats()
+{
+	"ok" : 0,
+	"errmsg" : "not authorized on test to execute command { dbstats: 1.0, scale: undefined }",
+	"code" : 13
+}
+> 
+bye
+```
+
+Success. Great job!
 
 [Vocabulary ⇨ Evidence]:       https://github.com/OpenBEL/openbel-api/wiki/Vocabulary#evidence
 [Vocabulary ⇨ Evidence Store]: https://github.com/OpenBEL/openbel-api/wiki/Vocabulary#evidence-store
 [OpenBEL API Config]:           https://github.com/OpenBEL/openbel-api/wiki/OpenBEL-API-Config
 [0.4.0 release]:                https://github.com/OpenBEL/openbel-api/releases/tag/0.4.0
 [Install MongoDB]:              https://docs.mongodb.org/v3.0/installation/
+[Enable Client Access Control]: https://docs.mongodb.org/v3.0/tutorial/enable-authentication/
+[Manage User and Roles]:        https://docs.mongodb.org/v3.0/tutorial/manage-users-and-roles/
