@@ -57,9 +57,11 @@ evidence_store:
     #authentication_database: 'openbel'
 ```
 
-The required configuration is `host`, `port`, and `database`. The `host` and `port` should re
+The required settings in `evidence_store` are `host`, `port`, and `database`.
 
-You will need to configure enable authentication for MongoDB. See [Enable Client Access Control][Enable Client Access Control].
+#### Enabling authentication and user role
+
+Firstly, authentication will need to be enabled on MongoDB. See [Enable Client Access Control][Enable Client Access Control].
 
 Next you should add a user with a "readWrite" role to the configured "database" set above. See [Manager User and Roles][Manage User and Roles]. For example to add the `openbel-user` you would use the `mongo` command like so:
 
@@ -137,6 +139,23 @@ bye
 
 Success. Great job! :clap:
 
+Now we can configure OpenBEL API with the following `evidence_store`:
+
+```yaml
+evidence_store:
+  mongo:
+
+    host:                     'localhost'
+    port:                     27017
+    database:                 'openbel-evidence'
+
+    username:                'openbel-user'
+    password:                'my_voice_is_my_password_please_verify_me'
+```
+
+**Tip**
+Configure read permissions for the OpenBEL API configuration file. It will need to contain the plain text password even though it will be hashed ([SCRAM-SHA-1][SCRAM-SHA-1]) before sending from the MongoDB client drivers.
+
 [Vocabulary ⇨ Evidence]:       https://github.com/OpenBEL/openbel-api/wiki/Vocabulary#evidence
 [Vocabulary ⇨ Evidence Store]: https://github.com/OpenBEL/openbel-api/wiki/Vocabulary#evidence-store
 [OpenBEL API Config]:           https://github.com/OpenBEL/openbel-api/wiki/OpenBEL-API-Config
@@ -144,3 +163,4 @@ Success. Great job! :clap:
 [Install MongoDB]:              https://docs.mongodb.org/v3.0/installation/
 [Enable Client Access Control]: https://docs.mongodb.org/v3.0/tutorial/enable-authentication/
 [Manage User and Roles]:        https://docs.mongodb.org/v3.0/tutorial/manage-users-and-roles/
+[SCRAM-SHA-1]:                  https://docs.mongodb.org/v3.0/core/security-scram-sha-1/
