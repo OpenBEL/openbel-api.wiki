@@ -41,8 +41,9 @@ evidence_store:
     # if you would like to have a MongoDB user authenticated and authorized to
     # use the configure database.
 
-    #First, you will need to create a MongoDB user with a "readWrite" role to
-    #the "database" value set above.
+    #First, you will need to create a MongoDB user with a "dbAdmin" role to
+    #the "database" value set above. This is to grant the user read, write, and
+    #create index privileges on the database.
     #username:                'openbel-user'
 
     #Second, you will need to set a password for the MongoDB user set above.
@@ -63,7 +64,7 @@ The required settings in `evidence_store` are `host`, `port`, and `database`.
 
 Firstly, authentication will need to be enabled on MongoDB. See [Enable Client Access Control][Enable Client Access Control].
 
-Next you should add a user with a "readWrite" role to the configured "database" set above. See [Manager User and Roles][Manage User and Roles]. For example to add the `openbel-user` you would use the `mongo` command like so:
+Next you should add a user with a "dbAdmin" role to the configured "database" set above. This is to grant the user read, write, and create index privileges on the database.See [Manager User and Roles][Manage User and Roles]. For example to add the `openbel-user` you would use the `mongo` command like so:
 
 ```bash
 $ mongo openbel
@@ -75,7 +76,7 @@ connecting to: openbel
     pwd: "my_voice_is_my_password_please_verify_me",
     roles: [
       {
-        role: "readWrite",
+        role: "dbAdmin",
         db: "openbel"
       }
     ]
