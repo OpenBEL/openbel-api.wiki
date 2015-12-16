@@ -21,3 +21,4 @@ Please follow the detailed [Install MongoDB][Install MongoDB] guide for your sys
 [Vocabulary ⇨ Evidence]:       https://github.com/OpenBEL/openbel-api/wiki/Vocabulary#evidence
 [Vocabulary ⇨ Evidence Store]: https://github.com/OpenBEL/openbel-api/wiki/Vocabulary#evidence-store
 [0.4.0 release]:                https://github.com/OpenBEL/openbel-api/releases/tag/0.4.0
+[Install MongoDB]:              https://docs.mongodb.org/v3.0/installation/
