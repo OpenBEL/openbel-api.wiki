@@ -62,7 +62,9 @@ The required settings in `evidence_store` are `host`, `port`, and `database`.
 
 ### MongoDB User Authentication
 
-The OpenBEL API provides support for authenticated users internal to MongoDB. There is currently no support for external [Authentication Mechanisms][Authentication Mechanisms].
+The OpenBEL API provides support for user authentication and authorization for users internal to MongoDB. There is currently no support for external [Authentication Mechanisms][Authentication Mechanisms].
+
+The configured user must be authorized to access OpenBEL API's Mongo database. Follows the instructions below on *Adding the openbel-user*.
 
 #### Adding the openbel-user
 
