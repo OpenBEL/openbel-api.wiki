@@ -82,42 +82,6 @@ auth:
   domain:   'openbel.auth0.com'
   id:       'K4oAPUaROjbWWTCoAhf0nKYfTGsZWbHE'
   # secret:   'auth0 client secret here'
-
-# Storage of evidence through the Mongo database.
-evidence_store:
-  mongo:
-
-    # The MongoDB host to connect to. For example if MongoDB's net.bindIp
-    # setting is configured as 127.0.0.1 we should be able to connect using
-    # localhost.
-    host:                     'localhost'
-
-    # The default MongoDB port. Configured under MongoDB's net.port setting.
-    port:                     27017
-
-    # The name of your database. We think "openbel-evidence" should be fine,
-    # but it's up to you.
-    database:                 'openbel-evidence'
-
-    # MongoDB authentication and role assignment. These settings are necessary
-    # if you would like to have a MongoDB user authenticated and authorized to
-    # use the configure database.
-
-    #First, you will need to create a MongoDB user with a "dbAdmin" role to
-    #the "database" value set above. This is to grant the user read, write, and
-    #create index privileges on the database.
-    #username:                'openbel-user'
-
-    #Second, you will need to set a password for the MongoDB user set above.
-    #MongoDB passwords are hashed using SCRAM-SHA-1 on the client and server.
-    #This is the default hashing strategy on MongoDB 3.0 and after.
-    #See https://docs.mongodb.org/v3.0/core/security-scram-sha-1/
-    #password:                'changeme'
-
-    # If your MongoDB users are managed in a separate Mongo database then you
-    # will need to set it here.
-    # Optional; defaults to the "database" set above.
-    #authentication_database: 'openbel'
 ```
 
 The required settings in `evidence_store` are `host`, `port`, and `database`.
@@ -132,7 +96,7 @@ The configured user must be authorized to access OpenBEL API's Mongo database. F
 
 Firstly, authentication will need to be enabled on MongoDB. See [Enable Client Access Control][Enable Client Access Control].
 
-Next you should add a user with a "dbAdmin" role to the configured "database" set above. This is to grant the user read, write, and create index privileges on the database.See [Manager User and Roles][Manage User and Roles]. For example to add the `openbel-user` you would use the `mongo` command like so:
+Next you should add a user with both the "readWrite" and "dbAdmin" roles to the configured "database" set above. This is to grant the user read, write, and create index privileges on the database.See [Manager User and Roles][Manage User and Roles]. For example to add the `openbel-user` you would use the `mongo` command like so:
 
 ```bash
 $ mongo openbel
@@ -140,9 +104,13 @@ MongoDB shell version: 3.0.7
 connecting to: openbel
 > db.createUser(
   {
-    user: "openbel-user",
-    pwd: "my_voice_is_my_password_please_verify_me",
-    roles: [
+    "user": "openbel-user",
+    "pwd": "my_voice_is_my_password_please_verify_me",
+    "roles": [
+      {
+        "role": "readWrite",
+        "db": "openbel"
+      },
       {
         role: "dbAdmin",
         db: "openbel"
@@ -163,26 +131,26 @@ Enter password: (enters password discreetly whilst looking over the shoulder)
 connecting to: openbel
 > db.stats()
 {
-	"db" : "openbel",
-	"collections" : 3,
-	"objects" : 33,
-	"avgObjSize" : 2871.757575757576,
-	"dataSize" : 94768,
-	"storageSize" : 348160,
-	"numExtents" : 5,
-	"indexes" : 4,
-	"indexSize" : 130816,
-	"fileSize" : 67108864,
-	"nsSizeMB" : 16,
-	"extentFreeList" : {
-		"num" : 0,
-		"totalSize" : 0
-	},
-	"dataFileVersion" : {
-		"major" : 4,
-		"minor" : 22
-	},
-	"ok" : 1
+  "db": "openbel",
+  "collections": 3,
+  "objects": 33,
+  "avgObjSize": 2871.757575757576,
+  "dataSize": 94768,
+  "storageSize": 348160,
+  "numExtents": 5,
+  "indexes": 4,
+  "indexSize": 130816,
+  "fileSize": 67108864,
+  "nsSizeMB": 16,
+  "extentFreeList": {
+    "num": 0,
+    "totalSize": 0
+  },
+  "dataFileVersion" : {
+    "major" : 4,
+    "minor" : 22
+  },
+  "ok" : 1
 }
 > # Command was successful we are authorized with the openbel database.
 >
@@ -198,9 +166,9 @@ Enter password: (enters password discreetly whilst looking over the shoulder)
 connecting to: test
 > db.stats()
 {
-	"ok" : 0,
-	"errmsg" : "not authorized on test to execute command { dbstats: 1.0, scale: undefined }",
-	"code" : 13
+  "ok" : 0,
+  "errmsg" : "not authorized on test to execute command { dbstats: 1.0, scale: undefined }",
+  "code" : 13
 }
 > 
 bye
