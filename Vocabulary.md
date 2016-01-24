@@ -3,6 +3,13 @@
 ### Annotation
 A name/value property that describes an aspect of an Evidence. For example Ncbi Taxonomy:Homo sapiens is an annotation for the Human species.
 
+### BKN - BEL Knowledge Network
+Pronounced like 'beacon', this is a BEL graph or network composed of both curated BEL nanopubs (Evidences) as well as derived BEL nanopubs.  
+
+### Curated BEL nanopubs
+
+### Derived BEL nanopubs
+
 ### Namespaces
 A biological identifier that is curated and maintained by an organization. For example the Gene Ontology (i.e. GO) or HGNC (i.e. HUGO Gene Nomenclature Committee) database.
 
@@ -21,7 +28,8 @@ The biological context within the experiment where the BEL Statement was observe
 Additional data about this Evidence that is not part of the experiment (i.e. in Experiment Context). For example the evidence's Reviewer, Create Date, or Reviewed Date would be considered metadata.
 ##### References
 The annotation and namespace sources used in the BEL Statement, Experiment Context, and Metadata. For example Ncbi Taxonomy may refer to an annotation identified by the URI http://www.openbel.org/bel/namespace/ncbi-taxonomy.
-##### Document
+
+### Document
 A file containing a collection of Evidence with document metadata like Name, Description, and Version. The supported document formats are BEL script, XBEL, and JSON Evidence.
 
 ### Dataset
