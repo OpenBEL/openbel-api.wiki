@@ -100,7 +100,7 @@ Next you should add a user with both the "readWrite" and "dbAdmin" roles to the 
 
 ```bash
 $ mongo openbel
-MongoDB shell version: 3.0.7
+MongoDB shell version: 3.2.0
 connecting to: openbel
 > db.createUser(
   {
@@ -126,7 +126,7 @@ Now to test that that our authentication and authorization to the `openbel` data
 
 ```bash
 $ mongo -u openbel-user -p openbel
-MongoDB shell version: 3.0.7
+MongoDB shell version: 3.2.0
 Enter password: (enters password discreetly whilst looking over the shoulder)
 connecting to: openbel
 > db.stats()
@@ -161,7 +161,7 @@ Now if we authenticate with the `test` database and attempt to read we should re
 
 ```bash
 $ mongo -u openbel-user -p test
-MongoDB shell version: 3.0.7
+MongoDB shell version: 3.2.0
 Enter password: (enters password discreetly whilst looking over the shoulder)
 connecting to: test
 > db.stats()
@@ -197,8 +197,8 @@ Configure read permissions for the OpenBEL API configuration file. It will need 
 [Vocabulary ⇨ Evidence Store]: https://github.com/OpenBEL/openbel-api/wiki/Vocabulary#evidence-store
 [OpenBEL API Config]:           https://github.com/OpenBEL/openbel-api/wiki/OpenBEL-API-Config
 [0.4.0 release]:                https://github.com/OpenBEL/openbel-api/releases/tag/0.4.0
-[Install MongoDB]:              https://docs.mongodb.org/v3.0/installation/
-[Enable Client Access Control]: https://docs.mongodb.org/v3.0/tutorial/enable-authentication/
-[Manage User and Roles]:        https://docs.mongodb.org/v3.0/tutorial/manage-users-and-roles/
-[SCRAM-SHA-1]:                  https://docs.mongodb.org/v3.0/core/security-scram-sha-1/
-[Authentication Mechanisms]:    https://docs.mongodb.org/v3.0/administration/security-authentication-mechanisms/
+[Install MongoDB]:              https://docs.mongodb.org/v3.2/installation/
+[Enable Client Access Control]: https://docs.mongodb.org/v3.2/tutorial/enable-authentication/
+[Manage User and Roles]:        https://docs.mongodb.org/v3.2/tutorial/manage-users-and-roles/
+[SCRAM-SHA-1]:                  https://docs.mongodb.org/v3.2/core/security-scram-sha-1/
+[Authentication Mechanisms]:    https://docs.mongodb.org/v3.2/administration/security-authentication-mechanisms/
