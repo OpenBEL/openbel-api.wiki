@@ -6,7 +6,7 @@ A name/value property that describes an aspect of an Evidence. For example Ncbi 
 ### BKN - BEL Knowledge Network
 Pronounced like 'beacon', this is a BEL graph or network composed of both curated BEL nanopubs (Evidences) as well as derived BEL nanopubs.  
 
-### Curated BEL nanopubs
+### Asserted BEL nanopubs
 
 ### Derived BEL nanopubs
 
