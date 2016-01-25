@@ -4,7 +4,7 @@
 A name/value property that describes an aspect of an Evidence. For example Ncbi Taxonomy:Homo sapiens is an annotation for the Human species.
 
 ### BKN - BEL Knowledge Network
-Pronounced like 'beacon', this is a BEL graph or network composed of both curated BEL nanopubs (Evidences) as well as derived BEL nanopubs.  
+Pronounced like 'beacon', this is a BEL graph or network composed of both asserted BEL nanopubs (Evidences) as well as derived BEL nanopubs.  
 
 ### Asserted BEL nanopubs
 
