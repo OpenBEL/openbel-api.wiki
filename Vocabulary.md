@@ -1,5 +1,15 @@
 ## Vocabulary
 
+### BEL Statement
+A BEL Statement is an expression that represents knowledge of the existence of biological entities and relationships between them that are known to be observed within a particular experiment context (i.e. [Experiment Context]), based on some source of prior knowledge such as a scientific publication or newly generated experimental data.
+
+### Namespace
+A set of biological identifiers that are curated and maintained by an organization. An example of a namespace is the [Gene Ontology][Gene Ontology] or [HGNC][HGNC] database. These biological identifiers are referenced within a BEL Statement.
+
+Examples: `p(HGNC:AKT1) => bp(GO:"apoptotic process")`
+- References the *AKT1* gene symbol from the *HGNC* database.
+- References the *apoptotic process* process term from the *GO* database.
+
 ### Annotation
 A name/value property that expresses knowledge about an aspect of a Nanopub. You can apply an annotation to the [Experiment Context] or [Metadata] of a Nanopub.
 
@@ -7,15 +17,17 @@ Examples: Given the BEL statement `p(HGNC:XRCC5,pmod(R)) => cat(p(HGNC:WRN))`
 - We can apply an *Ncbi Taxonomy* annotation value of *Homo sapiens* to the [Experiment Context] section of the Nanopub.
 - We can apply a *Curation Method* annotation value of *Text Mining* to the [Metadata] section of the Nanopub.
 
-### BKN - BEL Knowledge Network
-Pronounced like 'beacon', this is a BEL graph or network composed of both asserted BEL nanopubs (Evidences) as well as derived BEL nanopubs.  
-
-### Asserted BEL nanopubs
+### Asserted Nanopubs
 
 ### Derived BEL nanopubs
 
-### Namespaces
-A biological identifier that is curated and maintained by an organization. For example the Gene Ontology (i.e. GO) or HGNC (i.e. HUGO Gene Nomenclature Committee) database.
+### BKN - BEL Knowledge Network
+Pronounced like 'beacon', this is a BEL graph or network composed of both asserted BEL nanopubs (Evidences) as well as derived BEL nanopubs.  
+
+
+
+
+
 
 ### Evidence
 A biological interaction curated from scientific literature. It is comprised of five parts.
@@ -44,3 +56,6 @@ A string encoded in BEL that may represent a parameter (e.g. AKT1, GO:"apoptotic
 
 ### Evidence Store
 A database used for Evidence. It facilitates storage, filtering, and transformation of Evidence.
+
+[Gene Ontology]: http://resource.belframework.org/belframework/20150611/namespace/go-biological-process.belns
+[HGNC]:          http://resource.belframework.org/belframework/20150611/namespace/hgnc-human-genes.belns
