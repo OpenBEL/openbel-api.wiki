@@ -93,8 +93,8 @@ The representation of a [BEL Document][BEL Document] within the OpenBEL API. Thi
 ### Expression
 A string encoded in BEL that may represent a parameter (e.g. *AKT1*, *GO:"apoptotic process"*), term (e.g. *bp(GO:"apoptotic process")*), or statement (e.g. *p(HGNC:AKT1) increases bp(GO:"apoptotic process")*).
 
-<a name="nanopub_store"></a>
-### Nanopub Store
+<a name="bel_nanopub_store"></a>
+### BEL Nanopub Store
 A database used to store [BEL Nanopubs][BEL Nanopubs]. It facilitates management of [BEL Nanopubs][BEL Nanopubs] and connection to other data sources.
 
 [Gene Ontology]:           http://resource.belframework.org/belframework/20150611/namespace/go-biological-process.belns
@@ -111,5 +111,5 @@ A database used to store [BEL Nanopubs][BEL Nanopubs]. It facilitates management
 [BEL Document]:            #bel_document
 [Dataset]:                 #dataset
 [Expression]:              #expression
-[Nanopub Store]:           #nanopub_store
+[Nanopub Store]:           #bel_nanopub_store
 [BEL RDF Model]:           http://wiki.openbel.org/display/OBP/BEL+RDF+Model
