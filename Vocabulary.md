@@ -1,7 +1,11 @@
 ## Vocabulary
 
 ### Annotation
-A name/value property that describes an aspect of an Evidence. For example Ncbi Taxonomy:Homo sapiens is an annotation for the Human species.
+A name/value property that expresses knowledge about an aspect of a Nanopub. You can apply an annotation to the [Experiment Context] or [Metadata] of a Nanopub.
+
+Examples: Given the BEL statement `p(HGNC:XRCC5,pmod(R)) => cat(p(HGNC:WRN))`
+- We can apply an *Ncbi Taxonomy* annotation value of *Homo sapiens* to the [Experiment Context] section of the Nanopub.
+- We can apply a *Curation Method* annotation value of *Text Mining* to the [Metadata] section of the Nanopub.
 
 ### BKN - BEL Knowledge Network
 Pronounced like 'beacon', this is a BEL graph or network composed of both asserted BEL nanopubs (Evidences) as well as derived BEL nanopubs.  
