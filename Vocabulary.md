@@ -66,7 +66,7 @@ Examples:
 <a name="bkn"></a>
 ### BKN - BEL Knowledge Network
 
-Pronounced like 'beacon', this is a BEL graph or network composed of both [Asserted BEL Nanopubs][Asserted BEL Nanopubs] as well as [Derived BEL Nanopubs][Derived BEL Nanopubs].
+Pronounced like 'beacon', this is a BEL network composed of both [Asserted BEL Nanopubs][Asserted BEL Nanopubs] and [Derived BEL Nanopubs][Derived BEL Nanopubs].
 
 <a name="bel_document"></a>
 ### BEL Document
