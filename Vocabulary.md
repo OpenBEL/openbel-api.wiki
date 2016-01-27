@@ -65,7 +65,7 @@ Examples:
 
 Example:
 
-Note: The items here represent asserted and derived [BEL Nanopubs][BEL Nanopubs]. Here we only include the BEL statement for brevity.
+*Note*: The items here represent asserted and derived [BEL Nanopubs][BEL Nanopubs]. Here we only include the BEL statement for brevity.
 
 Asserted
 - `p(HGNC:TGFB1) increases deg(complex(SCOMP:"Nfkb Complex"))`
