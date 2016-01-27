@@ -79,6 +79,8 @@ Asserted
 
 Pronounced like 'beacon', this is a nodes and edges BEL network built from assembling [Asserted BEL Nanopubs][Asserted BEL Nanopubs] and [Derived BEL Nanopubs][Derived BEL Nanopubs]. The [BEL Statement][BEL Statement] triple of `<Term> <Relationship> <Term>` is represented as an edge with nodes for each `<Term>`.
 
+The nodes and edges of a *BKN* can be *Equivalenced* and *Orthologized*. Review [BEL RDF Model][BEL RDF Model] for a description of how equivalences are computed using the BEL RDF representation.
+
 <a name="bel_document"></a>
 ### BEL Document
 A file containing a collection of [BEL Nanopubs][BEL Nanopubs] with document metadata like Name, Description, and Version. The supported document formats are BEL script, XBEL, JSON, and RDF.
@@ -110,3 +112,4 @@ A database used to store [BEL Nanopubs][BEL Nanopubs]. It facilitates management
 [Dataset]:                 #dataset
 [Expression]:              #expression
 [Nanopub Store]:           #nanopub_store
+[BEL RDF Model]:           http://wiki.openbel.org/display/OBP/BEL+RDF+Model
