@@ -3,7 +3,7 @@
 <a name="bel_statement"></a>
 ### BEL Statement
 
-A BEL Statement is an expression that represents knowledge of the existence of biological entities and relationships between them that are known to be observed within a particular experiment context (i.e. [Experiment Context]), based on some source of prior knowledge such as a scientific publication or newly generated experimental data.
+A BEL Statement is an expression that represents knowledge of the existence of biological entities and relationships between them that are known to be observed within a particular experiment context (i.e. *Experiment Context*), based on some source of prior knowledge such as a scientific publication or newly generated experimental data.
 
 <a name="namespace"></a>
 ### Namespace
@@ -17,11 +17,11 @@ Examples: `p(HGNC:AKT1) => bp(GO:"apoptotic process")`
 <a name="annotation"></a>
 ### Annotation
 
-A name/value property that expresses knowledge about an aspect of a Nanopub. You can apply an annotation to the [Experiment Context] or [Metadata] of a Nanopub.
+A name/value property that expresses knowledge about an aspect of a [BEL Nanopub][BEL Nanopub]. You can apply an annotation to the *Experiment Context* or *Metadata* of a [BEL Nanopub][BEL Nanopub].
 
 Examples: Given the [BEL Statement][BEL Statement] `p(HGNC:XRCC5,pmod(R)) => cat(p(HGNC:WRN))`
-- We can apply an *Ncbi Taxonomy* annotation value of *Homo sapiens* to the [Experiment Context] section of the Nanopub.
-- We can apply a *Curation Method* annotation value of *Text Mining* to the [Metadata] section of the Nanopub.
+- We can apply an *Ncbi Taxonomy* annotation value of *Homo sapiens* to the [Experiment Context] section of the [BEL Nanopub][BEL Nanopub].
+- We can apply a *Curation Method* annotation value of *Text Mining* to the [Metadata] section of the [BEL Nanopub][BEL Nanopub].
 
 <a name="bel_nanopub"></a>
 ### BEL Nanopub
@@ -34,7 +34,7 @@ A Nanopub is defined by [nanopub.org][nanopub.org]. Quoting there definition:
 > 
 > Nanopublications are a natural response to the explosion of high-quality contextual information that overwhelms the capacity of conventional research articles in scholarly communication.
 
-Nanopubs for BEL represent biological interactions, within an experimental context, and associate provenance. A BEL Nanopub consists of the following parts:
+A BEL Nanopub is an instance of a [Nanopub] to represent biological interactions with an experimental context and provenance. A BEL Nanopub consists of the following parts:
 
 - Citation
   - The identification for the scientific literature where the interaction was stated.
@@ -66,7 +66,7 @@ A file containing a collection of [BEL Nanopubs][BEL Nanopubs] with document met
 
 <a name="dataset"></a>
 ### Dataset
-The representation of a [BEL Document][BEL Document] within the OpenBEL API. This provides access to document metadata as well as the collection of [Nanopubs] stored in the OpenBEL API that originate from the [BEL Document][BEL Document].
+The representation of a [BEL Document][BEL Document] within the OpenBEL API. This provides access to document metadata as well as the collection of [BEL Nanopubs][BEL Nanopub] stored in the OpenBEL API that originate from the [BEL Document][BEL Document].
 
 <a name="expression"></a>
 ### Expression
