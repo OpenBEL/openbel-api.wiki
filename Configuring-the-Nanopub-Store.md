@@ -1,14 +1,14 @@
-### What is an Evidence?
+### What is a Nanopub?
 
-See [Vocabulary ⇨ Evidence][Vocabulary ⇨ Evidence].
+See [Terminology ⇨ Nanopub][Terminology ⇨ Nanopub].
 
-### What is an Evidence Store?
+### What is an Nanopub Store?
 
-See [Vocabulary ⇨ Evidence Store][Vocabulary ⇨ Evidence Store].
+See [Terminology ⇨ Nanopub Store][Terminology ⇨ Nanopub Store].
 
-### Note on Evidence Store implementations
+### Note on Nanopub Store implementations
 
-MongoDB is the only database supported as an Evidence Store with the [0.4.0 release][0.4.0 release]. In the next release we plan to support Apache Jena (RDF quad store) as well.
+MongoDB is the only database supported as a [Nanopub Store][Nanopub Store] with the [0.4.0 release][0.4.0 release]. In the upcoming releases we plan to also support Apache Jena (RDF quad store).
 
 ### Installing MongoDB
 
@@ -193,8 +193,8 @@ evidence_store:
 **Tip**
 Configure read permissions for the OpenBEL API configuration file. It will need to contain the plain text password even though it will be hashed ([SCRAM-SHA-1][SCRAM-SHA-1]) before sending from the MongoDB client drivers.
 
-[Vocabulary ⇨ Evidence]:       https://github.com/OpenBEL/openbel-api/wiki/Vocabulary#evidence
-[Vocabulary ⇨ Evidence Store]: https://github.com/OpenBEL/openbel-api/wiki/Vocabulary#evidence-store
+[Terminology ⇨ Nanopub]:       https://github.com/OpenBEL/openbel-api/wiki/Terminology#nanopub
+[Terminology ⇨ Nanopub Store]: https://github.com/OpenBEL/openbel-api/wiki/Terminology#nanopub_store
 [OpenBEL API Config]:           https://github.com/OpenBEL/openbel-api/wiki/OpenBEL-API-Config
 [0.4.0 release]:                https://github.com/OpenBEL/openbel-api/releases/tag/0.4.0
 [Install MongoDB]:              https://docs.mongodb.org/v3.2/installation/
