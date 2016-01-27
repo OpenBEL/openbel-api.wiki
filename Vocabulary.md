@@ -1,61 +1,86 @@
 ## Vocabulary
 
+<a name="bel_statement"></a>
 ### BEL Statement
+
 A BEL Statement is an expression that represents knowledge of the existence of biological entities and relationships between them that are known to be observed within a particular experiment context (i.e. [Experiment Context]), based on some source of prior knowledge such as a scientific publication or newly generated experimental data.
 
+<a name="namespace"></a>
 ### Namespace
-A set of biological identifiers that are curated and maintained by an organization. An example of a namespace is the [Gene Ontology][Gene Ontology] or [HGNC][HGNC] database. These biological identifiers are referenced within a BEL Statement.
+
+A set of biological identifiers that are curated and maintained by an organization. An example of a namespace is the [Gene Ontology][Gene Ontology] or [HGNC][HGNC] database. These biological identifiers are referenced within a [BEL Statement][BEL Statement].
 
 Examples: `p(HGNC:AKT1) => bp(GO:"apoptotic process")`
 - References the *AKT1* gene symbol from the *HGNC* database.
 - References the *apoptotic process* process term from the *GO* database.
 
+<a name="annotation"></a>
 ### Annotation
+
 A name/value property that expresses knowledge about an aspect of a Nanopub. You can apply an annotation to the [Experiment Context] or [Metadata] of a Nanopub.
 
-Examples: Given the BEL statement `p(HGNC:XRCC5,pmod(R)) => cat(p(HGNC:WRN))`
+Examples: Given the [BEL Statement][BEL Statement] `p(HGNC:XRCC5,pmod(R)) => cat(p(HGNC:WRN))`
 - We can apply an *Ncbi Taxonomy* annotation value of *Homo sapiens* to the [Experiment Context] section of the Nanopub.
 - We can apply a *Curation Method* annotation value of *Text Mining* to the [Metadata] section of the Nanopub.
 
-### Asserted Nanopubs
+<a name="bel_nanopub"></a>
+### BEL Nanopub
 
-### Derived BEL nanopubs
+A Nanopub is defined by [nanopub.org][nanopub.org]. Quoting there definition:
 
+> A nanopublication is the smallest unit of publishable information: an assertion about anything that can be uniquely identified and attributed to its author.
+> 
+> Individual nanopublications can be cited by others and tracked for their impact on the community.
+> 
+> Nanopublications are a natural response to the explosion of high-quality contextual information that overwhelms the capacity of conventional research articles in scholarly communication.
+
+Nanopubs for BEL represent biological interactions, within an experimental context, and associate provenance. A BEL Nanopub consists of the following parts:
+
+- Citation
+  - The identification for the scientific literature where the interaction was stated.
+- [BEL Statement][BEL Statement]
+  - The biological interaction curated from the Citation.
+- Support
+  - The section within the Citation that supports the [BEL Statement][BEL Statement]. For example, this may be a text quotation, figure, or table within the Citation.
+- Experiment Context
+  - The biological context within the experiment where the [BEL Statement][BEL Statement] is observed. For example if the experiment sample was a biopsy on Human, Lung tissue then you might provide Ncbi Taxonomy: Homo sapiens and Uberon: lung epithelium.
+- Metadata
+  - Additional data about the Nanopub itself. For example if the Nanopub was curated using a text mining approach we may provide a *CurationMethod* annotation with value *Text Mining*.
+- References
+  - Identifies the annotation and namespace databases used in the [BEL Statement][BEL Statement], Experiment Context, and Metadata. For example *Ncbi Taxonomy* may refer to an annotation identified by the URI *http://www.openbel.org/bel/namespace/ncbi-taxonomy*.
+
+<a name="asserted_bel_nanopubs"></a>
+### Asserted BEL Nanopubs
+
+<a name="derived_bel_nanopubs"></a>
+### Derived BEL Nanopubs
+
+<a name="bkn"></a>
 ### BKN - BEL Knowledge Network
-Pronounced like 'beacon', this is a BEL graph or network composed of both asserted BEL nanopubs (Evidences) as well as derived BEL nanopubs.  
 
+Pronounced like 'beacon', this is a BEL graph or network composed of both [Asserted BEL Nanopubs][Asserted BEL Nanopubs] as well as [Derived BEL Nanopubs][Derived BEL Nanopubs].
 
-
-
-
-
-### Evidence
-A biological interaction curated from scientific literature. It is comprised of five parts.
-
-##### Citation
-The identification for the scientific literature where the interaction was stated.
-##### BEL Statement
-The biological interaction curated from the Citation.
-##### Summary text
-The text (i.e. quotation) within the Citation that supports the BEL Statement.
-##### Experiment Context
-The biological context within the experiment where the BEL Statement was observed. For example if the experiment sample was a biopsy on Human, Lung tissue then you might provide Ncbi Taxonomy: Homo sapiens and Uberon: lung epithelium.
-##### Metadata
-Additional data about this Evidence that is not part of the experiment (i.e. in Experiment Context). For example the evidence's Reviewer, Create Date, or Reviewed Date would be considered metadata.
-##### References
-The annotation and namespace sources used in the BEL Statement, Experiment Context, and Metadata. For example Ncbi Taxonomy may refer to an annotation identified by the URI http://www.openbel.org/bel/namespace/ncbi-taxonomy.
-
+<a name="document"></a>
 ### Document
-A file containing a collection of Evidence with document metadata like Name, Description, and Version. The supported document formats are BEL script, XBEL, and JSON Evidence.
+A file containing a collection of [BEL Nanopubs][BEL Nanopubs] with document metadata like Name, Description, and Version. The supported document formats are BEL script, XBEL, JSON, and RDF.
 
+<a name="dataset"></a>
 ### Dataset
-The representation of a BEL Document within the OpenBEL API. This provides access to document metadata as well as the collection of Evidence stored in the OpenBEL API that originate from the BEL Document.
+The representation of a [BEL Document][BEL Document] within the OpenBEL API. This provides access to document metadata as well as the collection of [Nanopubs] stored in the OpenBEL API that originate from the [BEL Document][BEL Document].
 
+<a name="expression"></a>
 ### Expression
-A string encoded in BEL that may represent a parameter (e.g. AKT1, GO:"apoptotic process"), term (e.g. bp(GO:"apoptotic process")), or statement (e.g. p(HGNC:AKT1) increases bp(GO:"apoptotic process")).
+A string encoded in BEL that may represent a parameter (e.g. *AKT1*, *GO:"apoptotic process"*), term (e.g. *bp(GO:"apoptotic process")*), or statement (e.g. *p(HGNC:AKT1) increases bp(GO:"apoptotic process")*).
 
-### Evidence Store
-A database used for Evidence. It facilitates storage, filtering, and transformation of Evidence.
+<a name="nanopub_store"></a>
+### Nanopub Store
+A database used to store [BEL Nanopubs][BEL Nanopubs]. It facilitates storage, filtering, and transformation of Evidence.
 
-[Gene Ontology]: http://resource.belframework.org/belframework/20150611/namespace/go-biological-process.belns
-[HGNC]:          http://resource.belframework.org/belframework/20150611/namespace/hgnc-human-genes.belns
+[Gene Ontology]:           http://resource.belframework.org/belframework/20150611/namespace/go-biological-process.belns
+[HGNC]:                    http://resource.belframework.org/belframework/20150611/namespace/hgnc-human-genes.belns
+[nanopub.org]:             http://nanopub.org
+[BEL Nanopub]:             #bel_nanopub
+[BEL Nanopubs]:            #bel_nanopub
+[Asserted BEL Nanopubs]:   #asserted_nanopubs
+[Derived BEL Nanopubs]:    #derived_nanopubs
+[BEL Document]:            #document
