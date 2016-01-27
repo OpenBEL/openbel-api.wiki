@@ -8,7 +8,7 @@ See [Terminology ⇨ BEL Nanopub Store][Terminology ⇨ BEL Nanopub Store].
 
 ### Note on Nanopub Store implementations
 
-MongoDB is the only database supported as a [BEL Nanopub Store][BEL Nanopub Store] with the [0.4.0 release][0.4.0 release]. In the upcoming releases we plan to also support Apache Jena (RDF quad store).
+MongoDB is the only database supported as a [Terminology ⇨ BEL Nanopub Store][Terminology ⇨ BEL Nanopub Store] with the [0.4.0 release][0.4.0 release]. In the upcoming releases we plan to also support Apache Jena (RDF quad store).
 
 ### Installing MongoDB
 
