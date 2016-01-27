@@ -1,5 +1,3 @@
-## Vocabulary
-
 <a name="bel_statement"></a>
 ### BEL Statement
 
