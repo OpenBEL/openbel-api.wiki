@@ -52,8 +52,16 @@ A BEL Nanopub is an instance of a [Nanopub] to represent biological interactions
 <a name="asserted_bel_nanopubs"></a>
 ### Asserted BEL Nanopubs
 
+[BEL Nanopubs][BEL Nanopubs] that are curated by the user and saved in the [Nanopub Store][Nanopub Store] are said to be *asserted*. Although they are created by the user there may be additional provenance associated within the [BEL Nanopub][BEL Nanopub].
+
+Examples:
+- We create an individual [BEL Nanopub][BEL Nanopub] and save it to the [Nanopub Store][Nanopub Store]. The [BEL Nanopub][BEL Nanopub] is saved as assertion made by the user.
+- We create a [BEL Document][BEL Document] (e.g. BEL Script) with one or more [BEL Nanopubs][BEL Nanopubs] encoded within. When we import the [BEL Document][BEL Document] into the [Nanopub Store][Nanopub Store], each [BEL Nanopub][BEL Nanopub] from the [BEL Document][BEL Document] is an assertion made by the user.
+
 <a name="derived_bel_nanopubs"></a>
 ### Derived BEL Nanopubs
+
+[BEL Nanopubs][BEL Nanopubs] that can be reasoned from other [BEL Nanopubs][BEL Nanopubs] are said to be *derived*.
 
 <a name="bkn"></a>
 ### BKN - BEL Knowledge Network
