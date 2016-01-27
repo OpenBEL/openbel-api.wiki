@@ -43,11 +43,11 @@ Nanopubs for BEL represent biological interactions, within an experimental conte
 - Support
   - The section within the Citation that supports the [BEL Statement][BEL Statement]. For example, this may be a text quotation, figure, or table within the Citation.
 - Experiment Context
-  - The biological context within the experiment where the [BEL Statement][BEL Statement] is observed. For example if the experiment sample was a biopsy on Human, Lung tissue then you might provide Ncbi Taxonomy: Homo sapiens and Uberon: lung epithelium.
+  - The biological context within the experiment where the [BEL Statement][BEL Statement] is observed. For example if the experiment sample was a biopsy on Human, Lung tissue then you might provide an [Annotation][Annotation] of *Ncbi Taxonomy* with value *Homo sapiens* and *Uberon* with value *lung epithelium*.
 - Metadata
-  - Additional data about the Nanopub itself. For example if the Nanopub was curated using a text mining approach we may provide a *CurationMethod* annotation with value *Text Mining*.
+  - Additional data about the Nanopub itself. For example if the Nanopub was curated using a text mining approach we may provide a *CurationMethod* [Annotation][Annotation] with value *Text Mining*.
 - References
-  - Identifies the annotation and namespace databases used in the [BEL Statement][BEL Statement], Experiment Context, and Metadata. For example *Ncbi Taxonomy* may refer to an annotation identified by the URI *http://www.openbel.org/bel/namespace/ncbi-taxonomy*.
+  - Identifies the [Annotation][Annotation] and [Namespace][Namespace] databases used in the [BEL Statement][BEL Statement], Experiment Context, and Metadata. For example *Ncbi Taxonomy* may refer to an [Annotation][Annotation] identified by the URI *http://www.openbel.org/bel/namespace/ncbi-taxonomy*.
 
 <a name="asserted_bel_nanopubs"></a>
 ### Asserted BEL Nanopubs
@@ -60,8 +60,8 @@ Nanopubs for BEL represent biological interactions, within an experimental conte
 
 Pronounced like 'beacon', this is a BEL graph or network composed of both [Asserted BEL Nanopubs][Asserted BEL Nanopubs] as well as [Derived BEL Nanopubs][Derived BEL Nanopubs].
 
-<a name="document"></a>
-### Document
+<a name="bel_document"></a>
+### BEL Document
 A file containing a collection of [BEL Nanopubs][BEL Nanopubs] with document metadata like Name, Description, and Version. The supported document formats are BEL script, XBEL, JSON, and RDF.
 
 <a name="dataset"></a>
@@ -79,8 +79,15 @@ A database used to store [BEL Nanopubs][BEL Nanopubs]. It facilitates storage, f
 [Gene Ontology]:           http://resource.belframework.org/belframework/20150611/namespace/go-biological-process.belns
 [HGNC]:                    http://resource.belframework.org/belframework/20150611/namespace/hgnc-human-genes.belns
 [nanopub.org]:             http://nanopub.org
+[BEL Statement]:           #bel_statement
+[Namespace]:               #namespace
+[Annotation]:              #annotation
 [BEL Nanopub]:             #bel_nanopub
 [BEL Nanopubs]:            #bel_nanopub
 [Asserted BEL Nanopubs]:   #asserted_nanopubs
 [Derived BEL Nanopubs]:    #derived_nanopubs
-[BEL Document]:            #document
+[BEL Knowledge Network]:   #bkn
+[BEL Document]:            #bel_document
+[Dataset]:                 #dataset
+[Expression]:              #expression
+[Nanopub Store]:           #nanopub_store
