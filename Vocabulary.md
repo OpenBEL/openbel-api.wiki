@@ -26,7 +26,7 @@ Examples: Given the [BEL Statement][BEL Statement] `p(HGNC:XRCC5,pmod(R)) => cat
 <a name="bel_nanopub"></a>
 ### BEL Nanopub
 
-A Nanopub is defined by [nanopub.org][nanopub.org]. Quoting there definition:
+A Nanopub is defined by [nanopub.org][nanopub.org]. Quoting their definition:
 
 > A nanopublication is the smallest unit of publishable information: an assertion about anything that can be uniquely identified and attributed to its author.
 > 
