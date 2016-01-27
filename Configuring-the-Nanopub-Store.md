@@ -1,14 +1,14 @@
 ### What is a Nanopub?
 
-See [Terminology ⇨ Nanopub][Terminology ⇨ Nanopub].
+See [Terminology ⇨ BEL Nanopub][Terminology ⇨ BEL Nanopub].
 
 ### What is an Nanopub Store?
 
-See [Terminology ⇨ Nanopub Store][Terminology ⇨ Nanopub Store].
+See [Terminology ⇨ BEL Nanopub Store][Terminology ⇨ BEL Nanopub Store].
 
 ### Note on Nanopub Store implementations
 
-MongoDB is the only database supported as a [Nanopub Store][Nanopub Store] with the [0.4.0 release][0.4.0 release]. In the upcoming releases we plan to also support Apache Jena (RDF quad store).
+MongoDB is the only database supported as a [BEL Nanopub Store][BEL Nanopub Store] with the [0.4.0 release][0.4.0 release]. In the upcoming releases we plan to also support Apache Jena (RDF quad store).
 
 ### Installing MongoDB
 
@@ -193,8 +193,8 @@ evidence_store:
 **Tip**
 Configure read permissions for the OpenBEL API configuration file. It will need to contain the plain text password even though it will be hashed ([SCRAM-SHA-1][SCRAM-SHA-1]) before sending from the MongoDB client drivers.
 
-[Terminology ⇨ Nanopub]:       https://github.com/OpenBEL/openbel-api/wiki/Terminology#nanopub
-[Terminology ⇨ Nanopub Store]: https://github.com/OpenBEL/openbel-api/wiki/Terminology#nanopub_store
+[Terminology ⇨ BEL Nanopub]:       https://github.com/OpenBEL/openbel-api/wiki/Terminology#bel_nanopub
+[Terminology ⇨ BEL Nanopub Store]: https://github.com/OpenBEL/openbel-api/wiki/Terminology#bel_nanopub_store
 [OpenBEL API Config]:           https://github.com/OpenBEL/openbel-api/wiki/OpenBEL-API-Config
 [0.4.0 release]:                https://github.com/OpenBEL/openbel-api/releases/tag/0.4.0
 [Install MongoDB]:              https://docs.mongodb.org/v3.2/installation/
