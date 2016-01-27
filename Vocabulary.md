@@ -79,7 +79,7 @@ Asserted
 <a name="bkn"></a>
 ### BKN - BEL Knowledge Network
 
-Pronounced like 'beacon', this is a BEL network composed of both [Asserted BEL Nanopubs][Asserted BEL Nanopubs] and [Derived BEL Nanopubs][Derived BEL Nanopubs].
+Pronounced like 'beacon', this is a nodes and edges BEL network built from assembling [Asserted BEL Nanopubs][Asserted BEL Nanopubs] and [Derived BEL Nanopubs][Derived BEL Nanopubs]. The [BEL Statement][BEL Statement] triple of `<Term> <Relationship> <Term>` is represented as an edge with nodes for each `<Term>`.
 
 <a name="bel_document"></a>
 ### BEL Document
@@ -95,7 +95,7 @@ A string encoded in BEL that may represent a parameter (e.g. *AKT1*, *GO:"apopto
 
 <a name="nanopub_store"></a>
 ### Nanopub Store
-A database used to store [BEL Nanopubs][BEL Nanopubs]. It facilitates storage, filtering, and transformation of Evidence.
+A database used to store [BEL Nanopubs][BEL Nanopubs]. It facilitates management of [BEL Nanopubs][BEL Nanopubs] and connection to other data sources.
 
 [Gene Ontology]:           http://resource.belframework.org/belframework/20150611/namespace/go-biological-process.belns
 [HGNC]:                    http://resource.belframework.org/belframework/20150611/namespace/hgnc-human-genes.belns
