@@ -20,8 +20,8 @@ Examples: `p(HGNC:AKT1) => bp(GO:"apoptotic process")`
 A name/value property that expresses knowledge about an aspect of a [BEL Nanopub][BEL Nanopub]. You can apply an annotation to the *Experiment Context* or *Metadata* of a [BEL Nanopub][BEL Nanopub].
 
 Examples: Given the [BEL Statement][BEL Statement] `p(HGNC:XRCC5,pmod(R)) => cat(p(HGNC:WRN))`
-- We can apply an *Ncbi Taxonomy* annotation value of *Homo sapiens* to the [Experiment Context] section of the [BEL Nanopub][BEL Nanopub].
-- We can apply a *Curation Method* annotation value of *Text Mining* to the [Metadata] section of the [BEL Nanopub][BEL Nanopub].
+- We can apply an *Ncbi Taxonomy* annotation value of *Homo sapiens* to the *Experiment Context* section of the [BEL Nanopub][BEL Nanopub].
+- We can apply a *Curation Method* annotation value of *Text Mining* to the *Metadata* section of the [BEL Nanopub][BEL Nanopub].
 
 <a name="bel_nanopub"></a>
 ### BEL Nanopub
